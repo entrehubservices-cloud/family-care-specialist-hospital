@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Care Specialist Hospital &amp; Maternity — Kaduna</title>
+  <meta name="description" content="Family Care Specialist Hospital & Maternity, No. 54 Bourmediene Road, Narayi High Cost, Kaduna. 24/7 maternity, antenatal care, specialist consultations, emergency medicine, and medical diagnostics.">
+
+  <!-- Leaflet interactive map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Apple Liquid Glass tokens & styles -->
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+
+  <!-- Breathing Brand Intro Splash -->
+  <div class="brand-splash" id="brand-splash" aria-label="Family Care Specialist Hospital & Maternity">
+    <div class="splash-core">
+      <div class="splash-logo-wrap">
+        <div class="splash-ring" aria-hidden="true"></div>
+        <div class="splash-ring splash-ring--2" aria-hidden="true"></div>
+        <img src="assets/family-care-logo.jpg" alt="Family Care Specialist Hospital & Maternity" class="splash-logo-img">
+      </div>
+      <div class="splash-tagline">…Restoring Family Health</div>
+      <div class="splash-bar" aria-hidden="true"><div class="splash-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- 1. Sticky Liquid Glass Navigation -->
+  <header class="nav glass-nav" id="site-nav">
+    <div class="nav-inner">
+      <button type="button" class="mobile-menu-btn" id="open-drawer-btn" aria-label="Open navigation menu" aria-controls="mobile-drawer" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+
+      <a href="#top" class="brand" aria-label="Family Care Specialist Hospital & Maternity Home">
+        <span class="brand-mark">
+          <img src="assets/family-care-logo.jpg" alt="Family Care Specialist Hospital & Maternity logo">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Family Care</span>
+          <span class="brand-loc">Specialist Hospital &amp; Maternity</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="#care">Care &amp; Facilities</a>
+        <a class="nav-link" href="#directions">Location &amp; Map</a>
+        <a class="nav-link" href="#booking">Book Visit</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-subtle btn-sm" id="open-portal-btn" aria-haspopup="dialog">Login / Sign Up</button>
+        <button type="button" class="btn btn-emergency btn-sm" data-open-emergency aria-haspopup="dialog">
+          <span class="live-dot live-dot--red" style="background:#fff; width:6px; height:6px; animation:none;"></span>
+          Emergency
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. Full-Bleed Visual Background Hero -->
+    <section class="hero hero--bg">
+      <div class="hero-bg-media" aria-hidden="true">
+        <img src="assets/hero-hospital.jpg" alt="">
+        <div class="hero-bg-scrim"></div>
+      </div>
+
+      <div class="wrap-grid hero-inner">
+        <div class="hero-copy">
+          <div class="hero-brand-emblem">
+            <img src="assets/family-care-logo.jpg" alt="Family Care Specialist Hospital & Maternity logo">
+          </div>
+          <div class="eyebrow hero-eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>…RESTORING FAMILY HEALTH · NARAYI HIGH COST, KADUNA</span>
+          </div>
+
+          <h1 class="hero-title">Specialist family care and maternity, right here in Kaduna.</h1>
+
+          <p class="hero-sub">
+            Maternity, antenatal clinics, specialist consultations, 24/7 emergency care, and in-house medical diagnostics at Narayi High Cost.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary">Book an Appointment</a>
+            <a href="#directions" class="btn btn-secondary">Get Directions</a>
+            <button type="button" class="btn btn-emergency" data-open-emergency>
+              24/7 Emergency Desk
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Liquid Glass Hospital Highlights Strip -->
+        <div class="hero-glass-bar hero-glass-bar--static" aria-label="Hospital quick highlights">
+          <a href="#directions" class="hero-glass-item">
+            <span class="hero-glass-title">Narayi High Cost, Kaduna</span>
+            <span class="hero-glass-sub">No. 54 Bourmediene Rd, beside Golden Orange Gate Hotel</span>
+          </a>
+          <a href="#booking" class="hero-glass-item">
+            <span class="hero-glass-title">Open 24 Hours, 7 Days</span>
+            <span class="hero-glass-sub">Maternity, Emergency, Surgery &amp; Diagnostics</span>
+          </a>
+          <a href="tel:+2348032563124" class="hero-glass-item">
+            <span class="hero-glass-title tnum">+234 803 256 3124</span>
+            <span class="hero-glass-sub">Direct 24/7 Hospital &amp; Maternity Line</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2b. Editorial Visual Showcase -->
+    <section class="section wrap-grid" id="care">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Care for every stage of family health</h2>
+          <p class="section-sub">Trusted doctors, midwives, and laboratory scientists serving families in Kaduna.</p>
+        </div>
+      </div>
+
+      <div class="showcase-grid">
+        <article class="showcase-card">
+          <div class="showcase-media">
+            <img src="assets/maternity-care.jpg" alt="Obstetrician reviewing an antenatal ultrasound with an expectant mother">
+          </div>
+          <div class="showcase-body">
+            <h3>Maternity, Antenatal &amp; Family Care</h3>
+            <p>
+              Experienced doctors and midwives supporting mothers, children, and families with antenatal clinics, safe deliveries, surgery, and round-the-clock emergency care.
+            </p>
+          </div>
+        </article>
+
+        <article class="showcase-card">
+          <div class="showcase-media">
+            <img src="assets/diagnostics-lab.jpg" alt="Medical laboratory scientist operating modern diagnostic equipment">
+          </div>
+          <div class="showcase-body">
+            <h3>Medical Laboratory &amp; Scans</h3>
+            <p>
+              Fast, accurate blood tests, microbiology, pregnancy and abdominal ultrasound scans, ECG checks, and everyday outpatient care under one roof.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="metrics-strip tnum" id="metrics-strip" aria-label="Hospital highlights">
+        <div class="metric-cell">
+          <span class="metric-num">24/7</span>
+          <span class="metric-label">Emergency, maternity and inpatient care</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-num" data-count-to="15" data-suffix="+">15+</span>
+          <span class="metric-label">Specialist clinical and diagnostic services</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-num" data-count-to="20" data-suffix="+">20+</span>
+          <span class="metric-label">Accredited Nigerian HMOs and health plans</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Map & Directions Section -->
+    <section class="section wrap-grid" id="directions">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Visit Family Care Specialist Hospital &amp; Maternity</h2>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="map-split">
+          <div class="map-pane">
+            <div class="map-overlay-chip" id="map-active-chip">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>Narayi High Cost, Kaduna</span>
+            </div>
+            <div id="hospital-map" role="region" aria-label="Interactive map of Family Care Specialist Hospital and Maternity in Narayi High Cost, Kaduna"></div>
+          </div>
+
+          <div class="branch-detail" id="branch-detail-panel">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                <span class="tag tag--live">Open 24/7</span>
+                <span class="tag tag--accent">Specialist Hospital &amp; Maternity</span>
+              </div>
+
+              <h3>Family Care Specialist Hospital &amp; Maternity</h3>
+              <p style="margin-top:6px; font-size:14px; color:var(--text-2); line-height:1.55;">
+                Full-service specialist hospital offering 24/7 maternity, antenatal care, surgery, emergency medicine, and in-house diagnostics.
+              </p>
+
+              <div class="branch-meta-list">
+                <div class="branch-meta-item">
+                  <span class="branch-meta-label">Address</span>
+                  <span class="branch-meta-val">No. 54 Bourmediene Road (King Hassan Rd), Narayi High Cost, Kaduna</span>
+                </div>
+                <div class="branch-meta-item">
+                  <span class="branch-meta-label">Landmark</span>
+                  <span class="branch-meta-val">Adjacent to Golden Orange Gate Hotel</span>
+                </div>
+                <div class="branch-meta-item">
+                  <span class="branch-meta-label">Hours</span>
+                  <span class="branch-meta-val tnum">Open 24 Hours, 7 Days</span>
+                </div>
+                <div class="branch-meta-item">
+                  <span class="branch-meta-label">Direct Line</span>
+                  <span class="branch-meta-val tnum">+234 803 256 3124</span>
+                </div>
+                <div class="branch-meta-item">
+                  <span class="branch-meta-label">Coordinates</span>
+                  <span class="branch-meta-val tnum">10.4647° N, 7.4455° E</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="branch-actions">
+              <a href="https://www.google.com/maps/dir/?api=1&destination=10.46469,7.44547" target="_blank" rel="noopener noreferrer" class="btn btn-directions btn-sm">
+                Google Maps Directions
+              </a>
+              <a href="https://maps.apple.com/?daddr=10.46469,7.44547" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                Apple Maps
+              </a>
+              <a href="tel:+2348032563124" class="btn btn-subtle btn-sm">
+                Call Hospital
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Appointment Booking Calendar -->
+    <section class="section wrap-grid" id="booking">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Book your visit</h2>
+          <p class="section-sub">Choose a service, pick a date and time, and receive an instant booking reference.</p>
+        </div>
+      </div>
+
+      <div class="panel booking-panel">
+        <div class="booking-grid" id="booking-form-container">
+          <!-- Step 1: Patient & Visit Details FIRST -->
+          <div class="booking-col booking-col--form">
+            <form id="booking-form" class="form-stack" novalidate>
+              <div>
+                <label class="field-label" for="book-service">Services</label>
+                <select id="book-service" class="input" required>
+                  <option value="">Select a service…</option>
+                </select>
+                <div class="field-error" id="err-service" aria-live="polite"></div>
+              </div>
+
+              <div>
+                <label class="field-label" for="book-name">Patient Full Name</label>
+                <input id="book-name" type="text" class="input" placeholder="e.g. Amina Danjuma" autocomplete="name" required>
+                <div class="field-error" id="err-name" aria-live="polite"></div>
+              </div>
+
+              <div>
+                <label class="field-label" for="book-phone">Phone Number (Nigeria)</label>
+                <input id="book-phone" type="tel" class="input tnum" placeholder="e.g. 0803 000 0000" autocomplete="tel" required>
+                <div class="field-error" id="err-phone" aria-live="polite"></div>
+              </div>
+
+              <!-- Mobile-only Step 1 button that reveals the Calendar & Time Picker -->
+              <button type="button" class="btn btn-primary mobile-cal-trigger" id="mobile-pick-date-btn" style="width:100%;">
+                Select Date &amp; Time
+              </button>
+
+              <div class="booking-summary-bar tnum" id="booking-live-summary">
+                Select a service, date, and time to review your appointment.
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="booking-submit-btn" style="width:100%;">
+                Confirm Appointment
+              </button>
+            </form>
+          </div>
+
+          <!-- Step 2: Interactive Calendar + Time Slots -->
+          <div class="booking-col booking-col--cal" id="booking-cal-col">
+            <div class="cal-header">
+              <span class="cal-month tnum" id="cal-month-label">December 2026</span>
+              <div class="cal-nav">
+                <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Previous month">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Next month">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+
+            <div class="cal-days tnum" id="cal-days" role="grid" aria-label="Appointment date calendar"></div>
+
+            <div class="slot-group">
+              <span class="field-label">Available Time Slots</span>
+              <div class="slots-grid tnum" id="time-slots"></div>
+            </div>
+
+            <button type="button" class="btn btn-primary mobile-cal-confirm" id="mobile-confirm-booking-btn" style="width:100%; margin-top:18px;">
+              Confirm Appointment
+            </button>
+          </div>
+        </div>
+
+        <!-- Instant Confirmation State -->
+        <div class="booking-confirm" id="booking-confirm" aria-live="polite">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+            <span class="tag tag--live">Appointment Reserved</span>
+            <span class="confirm-ref tnum" id="confirm-ref">FC-2026-0000</span>
+          </div>
+          <h3 style="margin-top:14px; font-size:24px; font-weight:700; letter-spacing:-0.02em;">We're ready for your visit.</h3>
+          <p id="confirm-details" style="margin-top:8px; font-size:15px; color:var(--text-2); line-height:1.65;"></p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+            <button type="button" class="btn btn-primary btn-sm" id="download-ics-btn">Add to Calendar (.ics)</button>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=10.46469,7.44547" class="btn btn-directions btn-sm" id="confirm-directions-link" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            <button type="button" class="btn btn-subtle btn-sm" id="book-another-btn">Modify or Book Another</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HMO & Accreditation Motion FX Lower-Third Logo Ticker -->
+    <section class="section hmo-lower-third" aria-label="Accredited Health Insurance Partners">
+      <div class="hmo-lt-shell">
+        <div class="hmo-lt-label">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>20+ ACCREDITED HMOs</span>
+        </div>
+        <div class="hmo-marquee-wrap">
+          <div class="hmo-marquee-track">
+            <div class="hmo-marquee-group">
+              <img class="hmo-logo" src="assets/hmos/kadchma.png" alt="KADCHMA" title="KADCHMA" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/nhia.png" alt="NHIA" title="National Health Insurance Authority (NHIA)" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/hygeia.png" alt="Hygeia HMO" title="Hygeia HMO" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/axa.png" alt="AXA Mansard Health" title="AXA Mansard Health" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/avon.png" alt="Avon HMO" title="Avon HMO" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/leadway.png" alt="Leadway Health" title="Leadway Health" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/aiico.png" alt="AIICO Multishield" title="AIICO Multishield" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/reliance.png" alt="Reliance HMO" title="Reliance HMO" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/bastion.png" alt="Bastion HMO" title="Bastion HMO" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/zenor.png" alt="Zenor Healthcare" title="Zenor Healthcare" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/ashmed.png" alt="Ashmed Integrated Services" title="Ashmed Integrated Services" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/redcare.png" alt="Redcare HMO" title="Redcare HMO" loading="lazy">
+            </div>
+            <div class="hmo-marquee-group" aria-hidden="true">
+              <img class="hmo-logo" src="assets/hmos/kadchma.png" alt="" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/nhia.png" alt="" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/hygeia.png" alt="" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/axa.png" alt="" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/avon.png" alt="" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/leadway.png" alt="" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/aiico.png" alt="" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/reliance.png" alt="" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/bastion.png" alt="" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/zenor.png" alt="" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/ashmed.png" alt="" loading="lazy">
+              <img class="hmo-logo" src="assets/hmos/redcare.png" alt="" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Urgent Care Banner -->
+    <section class="section wrap-grid">
+      <div class="cta-hero">
+        <div class="cta-content">
+          <h2>Need urgent medical attention right now?</h2>
+          <p>
+            Our emergency and maternity desk at Narayi High Cost is open 24 hours a day. Call ahead so our clinical team can prepare before you arrive.
+          </p>
+          <div class="cta-actions">
+            <a href="tel:+2348032563124" class="cta-btn-glass glass-chip tnum">
+              Call +234 803 256 3124
+            </a>
+            <button type="button" class="cta-btn-glass glass-chip" data-open-emergency>
+              Open Emergency Desk
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrap-grid footer-inner">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <img src="assets/family-care-logo.jpg" alt="Family Care Specialist Hospital & Maternity logo" style="width:42px; height:42px; object-fit:contain; border-radius:10px; background:#fff; padding:2px; border:1px solid var(--hairline);">
+        <div>
+          <strong style="color:var(--accent);">Family Care Specialist Hospital &amp; Maternity</strong><br>
+          <span style="color:var(--brand-magenta); font-weight:600;">…Restoring Family Health</span> · Narayi High Cost, Kaduna
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 7. Liquid Glass Emergency Dispatch Sheet -->
+  <div class="sheet-scrim" id="emergency-scrim" role="dialog" aria-modal="true" aria-labelledby="emergency-title" aria-hidden="true">
+    <div class="sheet" id="emergency-sheet">
+      <div class="sheet-head">
+        <div>
+          <div class="eyebrow" style="color:#c71f16;">
+            <span class="live-dot live-dot--red" aria-hidden="true"></span>
+            24/7 EMERGENCY TRIAGE
+          </div>
+          <h2 id="emergency-title" style="margin-top:6px; font-size:22px; font-weight:700; letter-spacing:-0.02em;">
+            Immediate Medical Response
+          </h2>
+        </div>
+        <button type="button" class="sheet-close" id="close-emergency-btn" aria-label="Close emergency dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sheet-body">
+        <a href="tel:+2348032563124" class="emergency-call-row">
+          <div>
+            <div style="font-size:15px; font-weight:650; color:var(--text);">24/7 Emergency &amp; Maternity Desk</div>
+            <div style="font-size:13px; color:var(--text-2);">No. 54 Bourmediene Rd, Narayi High Cost, Kaduna</div>
+          </div>
+          <span class="btn btn-emergency btn-sm tnum">Call 0803 256 3124</span>
+        </a>
+
+        <a href="tel:+2348063308313" class="emergency-call-row">
+          <div>
+            <div style="font-size:15px; font-weight:650; color:var(--text);">Emergency Line 2 &amp; Ambulance</div>
+            <div style="font-size:13px; color:var(--text-2);">Direct Clinical Response, Narayi High Cost</div>
+          </div>
+          <span class="btn btn-subtle btn-sm tnum">Call 0806 330 8313</span>
+        </a>
+
+        <a href="https://www.google.com/maps/dir/?api=1&destination=10.46469,7.44547" target="_blank" rel="noopener noreferrer" class="emergency-call-row">
+          <div>
+            <div style="font-size:15px; font-weight:650; color:var(--text);">Fastest Route to Hospital</div>
+            <div style="font-size:13px; color:var(--text-2);">No. 54 Bourmediene Rd, adjacent to Golden Orange Gate Hotel</div>
+          </div>
+          <span class="btn btn-directions btn-sm">Directions</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Liquid Glass Login / Sign Up Sheet -->
+  <div class="sheet-scrim" id="portal-scrim" role="dialog" aria-modal="true" aria-labelledby="portal-title" aria-hidden="true">
+    <div class="sheet sheet--portal" id="portal-sheet">
+      <div class="sheet-head sheet-head--centered">
+        <button type="button" class="sheet-close sheet-close--abs" id="close-portal-btn" aria-label="Close login modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+        <div class="portal-brand-center">
+          <div class="portal-logo-badge">
+            <img src="assets/family-care-logo.jpg" alt="Family Care Specialist Hospital & Maternity logo">
+          </div>
+          <h2 id="portal-title" class="portal-modal-title">Login to Your Account</h2>
+        </div>
+      </div>
+
+      <div class="sheet-body" id="portal-body" style="max-height:76vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Side Navigation Drawer -->
+  <div class="drawer-scrim" id="drawer-scrim" aria-hidden="true">
+    <aside class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div class="drawer-head">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="assets/family-care-logo.jpg" alt="Family Care logo" style="width:36px; height:36px; object-fit:contain; border-radius:9px; background:#fff; padding:2px; border:1px solid var(--hairline);">
+          <strong style="font-size:14.5px; color:var(--accent);">Family Care</strong>
+        </div>
+        <button type="button" class="sheet-close" id="close-drawer-btn" aria-label="Close navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-links" aria-label="Mobile Navigation">
+        <a class="drawer-link" href="#care">Care &amp; Facilities</a>
+        <a class="drawer-link" href="#directions">Location &amp; Map</a>
+        <a class="drawer-link" href="#booking">Book Visit</a>
+      </nav>
+    </aside>
+  </div>
+
+</body>
+</html>
