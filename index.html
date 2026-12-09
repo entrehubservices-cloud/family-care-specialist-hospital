@@ -471,6 +471,17 @@
           </div>
           <span class="btn btn-directions btn-sm">Directions</span>
         </a>
+        <details class="emergency-callback">
+          <summary>Request an Emergency Desk Callback</summary>
+          <p>If you need immediate help, call one of the numbers above. A callback request is checked by hospital staff.</p>
+          <form id="emergency-callback-form">
+            <label>Name (optional) <input name="name" autocomplete="name" maxlength="100"></label>
+            <label>Callback number <input name="phone" type="tel" autocomplete="tel" required maxlength="22"></label>
+            <label class="callback-consent"><input name="consent" type="checkbox" required> I agree to be contacted by the hospital about this request.</label>
+            <button class="btn btn-primary btn-sm">Request Callback</button>
+            <p role="status" data-callback-status></p>
+          </form>
+        </details>
       </div>
     </div>
   </div>

@@ -2058,3 +2058,9 @@ textarea:focus-visible {
     border: 1px solid rgba(0,0,0,0.35);
   }
 }
+
+.emergency-callback { margin-top: 16px; }
+.emergency-callback summary { cursor: pointer; font-weight: 650; }
+.emergency-callback form { display: grid; gap: 10px; }
+.emergency-callback label:not(.callback-consent) { display: grid; gap: 4px; }
+.emergency-callback input:not([type="checkbox"]) { padding: 8px 10px; border: 1px solid currentColor; border-radius: 8px; }

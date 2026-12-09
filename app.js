@@ -400,10 +400,54 @@
     scrim.classList.add('open');
     scrim.setAttribute('aria-hidden', 'false');
     closeBtn?.focus();
-    logWebsiteEvent('emergency_desk_opened');
+    emergencyOpenId = crypto.randomUUID();
+    logWebsiteEvent('emergency_desk_opened', { metadata: { emergency_open_id: emergencyOpenId } });
   }
   function closeEmergency() { if (!scrim) return; scrim.classList.remove('open'); scrim.setAttribute('aria-hidden', 'true'); }
   document.querySelectorAll('[data-open-emergency]').forEach(btn => btn.addEventListener('click', openEmergency));
+
+  let emergencyOpenId;
+  const callbackForm = document.getElementById('emergency-callback-form');
+  scrim?.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+    link.addEventListener('click', () => logWebsiteEvent('emergency_call_clicked', {
+      metadata: { emergency_open_id: emergencyOpenId },
+    }));
+  });
+
+  callbackForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const button = form.querySelector('button');
+    const status = form.querySelector('[data-callback-status]');
+    const phone = form.elements.phone.value.trim().replace(/[ ()-]/g, '');
+    if (!/^\+?\d{10,15}$/.test(phone) || !form.elements.consent.checked) {
+      status.textContent = 'Enter a valid callback number and confirm that we may contact you.';
+      return;
+    }
+
+    const requestId = form.dataset.requestId ||= crypto.randomUUID();
+    button.disabled = true;
+    status.textContent = 'Submitting callback request…';
+    try {
+      const res = await fetch('https://yqopeihzudvmodnbeidp.supabase.co/rest/v1/rpc/hms_emergency_callback', {
+        method: 'POST',
+        headers: { apikey: 'sb_publishable_Sre29zfGrgCn3o-hLtJQTw_zNV-zpmp', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          request_id: requestId, callback_name: form.elements.name.value.trim(),
+          callback_phone: phone, consent: true, emergency_open_id: emergencyOpenId || null,
+        }),
+      });
+      if (!res.ok) throw new Error('Callback request failed');
+      form.reset();
+      delete form.dataset.requestId;
+      status.textContent = 'Callback requested. If you need immediate help, call the emergency desk above.';
+    } catch {
+      status.textContent = 'We could not confirm the callback request. Please call the emergency desk if you need help.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+  callbackForm?.addEventListener('input', () => { delete callbackForm.dataset.requestId; });
   closeBtn?.addEventListener('click', closeEmergency);
   scrim?.addEventListener('click', e => { if (e.target === scrim) closeEmergency(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && scrim?.classList.contains('open')) closeEmergency(); });
