@@ -5,6 +5,26 @@
 (function () {
   'use strict';
 
+  const SUPABASE_FUNCTIONS_URL = 'https://yqopeihzudvmodnbeidp.supabase.co/functions/v1';
+
+  function logWebsiteEvent(event_type, extra = {}) {
+    try {
+      fetch(`${SUPABASE_FUNCTIONS_URL}/log-website-event`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify({
+          event_type,
+          visitor_name: extra.visitor_name || null,
+          visitor_phone: extra.visitor_phone || null,
+          visitor_email: extra.visitor_email || null,
+          metadata: extra.metadata || {},
+          page_path: window.location.pathname + window.location.hash
+        })
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
   const HOSPITAL = {
     name: 'Family Care Specialist Hospital & Maternity',
     address: 'No. 54 Bourmediene Road (King Hassan Rd), Narayi High Cost, Kaduna',
@@ -265,16 +285,54 @@
     document.getElementById('booking-form')?.requestSubmit();
   });
 
-  document.getElementById('booking-form')?.addEventListener('submit', e => {
+  document.getElementById('booking-form')?.addEventListener('submit', async e => {
     e.preventDefault();
     if (!validateService() || !validateName() || !validatePhone()) return;
 
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    const origText = submitBtn ? submitBtn.textContent : '';
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Confirming…'; }
+
     const service = serviceInput.value;
-    const ref = `FC-${selectedDate.getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+    const patientName = nameInput.value.trim();
+    const patientPhone = phoneInput.value.trim();
+    const sess = getPortalSession();
+    const isoDate = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
+    const hmoEl = document.getElementById('booking-hmo');
+    const notesEl = document.getElementById('booking-notes');
+
+    let ref = `FC-BK-${String(10000 + Math.floor(Math.random() * 90000))}`;
+    try {
+      const res = await fetch(`${SUPABASE_FUNCTIONS_URL}/submit-booking`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          patient_name: patientName,
+          phone: patientPhone,
+          email: sess?.email || null,
+          service_requested: service,
+          preferred_date: isoDate,
+          preferred_time: selectedSlot,
+          hmo_provider: hmoEl?.value || 'Self-Pay',
+          notes: notesEl?.value?.trim() || null
+        })
+      });
+      if (res.ok) {
+        const payload = await res.json();
+        if (payload?.booking?.booking_ref) ref = payload.booking.booking_ref;
+      }
+    } catch (err) {
+      if (window.Sentry && typeof window.Sentry.captureException === 'function') {
+        window.Sentry.captureException(err);
+      }
+    } finally {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origText; }
+    }
+
     lastBooking = {
       ref,
-      patient: nameInput.value.trim(),
-      phone: phoneInput.value.trim(),
+      patient: patientName,
+      phone: patientPhone,
       service,
       date: new Date(selectedDate.getTime()),
       slot: selectedSlot
@@ -337,7 +395,13 @@
   // ── 4. Emergency Dispatch Sheet ──
   const scrim = document.getElementById('emergency-scrim');
   const closeBtn = document.getElementById('close-emergency-btn');
-  function openEmergency() { if (!scrim) return; scrim.classList.add('open'); scrim.setAttribute('aria-hidden', 'false'); closeBtn?.focus(); }
+  function openEmergency() {
+    if (!scrim) return;
+    scrim.classList.add('open');
+    scrim.setAttribute('aria-hidden', 'false');
+    closeBtn?.focus();
+    logWebsiteEvent('emergency_desk_opened');
+  }
   function closeEmergency() { if (!scrim) return; scrim.classList.remove('open'); scrim.setAttribute('aria-hidden', 'true'); }
   document.querySelectorAll('[data-open-emergency]').forEach(btn => btn.addEventListener('click', openEmergency));
   closeBtn?.addEventListener('click', closeEmergency);
@@ -556,6 +620,12 @@
         return;
       }
       setPortalSession(match);
+      logWebsiteEvent('patient_login', {
+        visitor_name: match.name,
+        visitor_phone: match.phone,
+        visitor_email: match.email,
+        metadata: { pre_reg_id: match.id }
+      });
       renderPortal();
     });
 
@@ -582,6 +652,12 @@
       accounts.unshift(acc);
       savePortalAccounts(accounts);
       setPortalSession(acc);
+      logWebsiteEvent('patient_signup', {
+        visitor_name: acc.name,
+        visitor_phone: acc.phone,
+        visitor_email: acc.email,
+        metadata: { pre_reg_id: acc.id, dob: acc.dob, address: acc.address }
+      });
       renderPortal();
     });
   }
