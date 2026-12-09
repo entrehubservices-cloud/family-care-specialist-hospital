@@ -260,34 +260,53 @@
     const el = document.getElementById('booking-live-summary');
     const service = serviceInput?.value || '';
     if (!el) return;
+    if (!confirmedSlot) { el.textContent = 'Select a date and time to review your appointment.'; return; }
     if (!service) {
-      el.innerHTML = `Selected slot: <strong>${formatDateNice(selectedDate)}</strong> at <strong>${selectedSlot}</strong>. Choose a service above.`;
+      el.innerHTML = `Selected slot: <strong>${formatDateNice(confirmedSlot.date)}</strong> at <strong>${confirmedSlot.time}</strong>. Choose a service above.`;
       return;
     }
-    el.innerHTML = `<strong>${service}</strong><br>${formatDateNice(selectedDate)} at <strong>${selectedSlot}</strong>`;
+    el.innerHTML = `<strong>${service}</strong><br>${formatDateNice(confirmedSlot.date)} at <strong>${confirmedSlot.time}</strong>`;
   }
 
   serviceInput?.addEventListener('change', () => { validateService(); updateBookingSummary(); });
   nameInput?.addEventListener('blur', validateName);
   phoneInput?.addEventListener('blur', validatePhone);
 
-  const bookingPanelEl = document.querySelector('.booking-panel');
+
   const bookingCalCol = document.getElementById('booking-cal-col');
+  const calendarTrigger = document.getElementById('mobile-pick-date-btn');
+  const bookingError = document.getElementById('booking-submit-error');
+  let confirmedSlot = null;
 
-  document.getElementById('mobile-pick-date-btn')?.addEventListener('click', () => {
-    if (!validateService() || !validateName() || !validatePhone()) return;
-    bookingPanelEl?.classList.add('cal-revealed');
-    bookingCalCol?.classList.add('mobile-open');
-    bookingCalCol?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  calendarTrigger?.addEventListener('click', () => {
+    if (confirmedSlot) {
+      selectedDate = new Date(confirmedSlot.date);
+      selectedSlot = confirmedSlot.time;
+      calYear = selectedDate.getFullYear();
+      calMonth = selectedDate.getMonth();
+      renderCalendar();
+      renderTimeSlots();
+    }
+    bookingCalCol?.showModal();
+    bookingCalCol?.querySelector('.cal-day.selected')?.focus();
   });
-
+  document.getElementById('close-date-picker')?.addEventListener('click', () => bookingCalCol?.close());
+  bookingCalCol?.addEventListener('close', () => calendarTrigger?.focus());
   document.getElementById('mobile-confirm-booking-btn')?.addEventListener('click', () => {
-    document.getElementById('booking-form')?.requestSubmit();
+    confirmedSlot = { date: new Date(selectedDate), time: selectedSlot };
+    document.getElementById('booking-submit-btn').disabled = false;
+    calendarTrigger.textContent = 'Change Date & Time';
+    updateBookingSummary();
+    bookingCalCol?.close();
   });
 
   document.getElementById('booking-form')?.addEventListener('submit', async e => {
     e.preventDefault();
     if (!validateService() || !validateName() || !validatePhone()) return;
+    if (!confirmedSlot) { bookingError.textContent = 'Select a date and time first.'; return; }
+    bookingError.textContent = '';
+    const chosenDate = confirmedSlot.date;
+    const chosenTime = confirmedSlot.time;
 
     const submitBtn = e.target.querySelector('button[type="submit"]');
     const origText = submitBtn ? submitBtn.textContent : '';
@@ -297,11 +316,11 @@
     const patientName = nameInput.value.trim();
     const patientPhone = phoneInput.value.trim();
     const sess = getPortalSession();
-    const isoDate = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
+    const isoDate = `${chosenDate.getFullYear()}-${String(chosenDate.getMonth() + 1).padStart(2, '0')}-${String(chosenDate.getDate()).padStart(2, '0')}`;
     const hmoEl = document.getElementById('booking-hmo');
     const notesEl = document.getElementById('booking-notes');
 
-    let ref = `FC-BK-${String(10000 + Math.floor(Math.random() * 90000))}`;
+    let ref;
     try {
       const res = await fetch(`${SUPABASE_FUNCTIONS_URL}/submit-booking`, {
         method: 'POST',
@@ -312,19 +331,21 @@
           email: sess?.email || null,
           service_requested: service,
           preferred_date: isoDate,
-          preferred_time: selectedSlot,
+          preferred_time: chosenTime,
           hmo_provider: hmoEl?.value || 'Self-Pay',
           notes: notesEl?.value?.trim() || null
         })
       });
-      if (res.ok) {
-        const payload = await res.json();
-        if (payload?.booking?.booking_ref) ref = payload.booking.booking_ref;
-      }
+      if (!res.ok) throw new Error('Booking request failed');
+      const payload = await res.json();
+      ref = payload?.booking?.booking_ref;
+      if (!ref) throw new Error('No booking reference received');
     } catch (err) {
       if (window.Sentry && typeof window.Sentry.captureException === 'function') {
         window.Sentry.captureException(err);
       }
+      bookingError.textContent = 'We could not confirm the appointment. Try again or call the hospital.';
+      return;
     } finally {
       if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origText; }
     }
@@ -334,17 +355,19 @@
       patient: patientName,
       phone: patientPhone,
       service,
-      date: new Date(selectedDate.getTime()),
-      slot: selectedSlot
+      date: new Date(chosenDate),
+      slot: chosenTime
     };
 
     document.getElementById('confirm-ref').textContent = ref;
     document.getElementById('confirm-details').innerHTML = `
-      <strong>${lastBooking.patient}</strong> (${lastBooking.phone})<br>
+      <strong id="confirm-patient-name"></strong> (<span id="confirm-patient-phone"></span>)<br>
       <strong>${HOSPITAL.name}</strong> · ${service}<br>
       <span class="tnum">${formatDateNice(lastBooking.date)} at ${lastBooking.slot}</span><br>
       Address: ${HOSPITAL.address}
     `;
+    document.getElementById('confirm-patient-name').textContent = lastBooking.patient;
+    document.getElementById('confirm-patient-phone').textContent = lastBooking.phone;
     document.getElementById('booking-form-container').style.display = 'none';
     document.getElementById('booking-confirm').classList.add('visible');
     savePortalAppointment(lastBooking);
@@ -353,6 +376,10 @@
   document.getElementById('book-another-btn')?.addEventListener('click', () => {
     document.getElementById('booking-confirm').classList.remove('visible');
     document.getElementById('booking-form-container').style.display = '';
+    confirmedSlot = null;
+    calendarTrigger.textContent = 'Select Date & Time';
+    document.getElementById('booking-submit-btn').disabled = true;
+    updateBookingSummary();
   });
 
   document.getElementById('download-ics-btn')?.addEventListener('click', () => {
@@ -395,15 +422,26 @@
   // ── 4. Emergency Dispatch Sheet ──
   const scrim = document.getElementById('emergency-scrim');
   const closeBtn = document.getElementById('close-emergency-btn');
-  function openEmergency() {
+  let emergencyTrigger;
+  function openEmergency(event) {
     if (!scrim) return;
+    emergencyTrigger = event?.currentTarget;
+    scrim.inert = false;
+    scrim.querySelector('.emergency-callback').open = false;
+    scrim.querySelector('.sheet-body').scrollTop = 0;
     scrim.classList.add('open');
     scrim.setAttribute('aria-hidden', 'false');
     closeBtn?.focus();
     emergencyOpenId = crypto.randomUUID();
     logWebsiteEvent('emergency_desk_opened', { metadata: { emergency_open_id: emergencyOpenId } });
   }
-  function closeEmergency() { if (!scrim) return; scrim.classList.remove('open'); scrim.setAttribute('aria-hidden', 'true'); }
+  function closeEmergency() {
+    if (!scrim) return;
+    scrim.classList.remove('open');
+    scrim.inert = true;
+    scrim.setAttribute('aria-hidden', 'true');
+    emergencyTrigger?.focus();
+  }
   document.querySelectorAll('[data-open-emergency]').forEach(btn => btn.addEventListener('click', openEmergency));
 
   let emergencyOpenId;
@@ -433,7 +471,7 @@
         method: 'POST',
         headers: { apikey: 'sb_publishable_Sre29zfGrgCn3o-hLtJQTw_zNV-zpmp', 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          request_id: requestId, callback_name: form.elements.name.value.trim(),
+          request_id: requestId, callback_name: null,
           callback_phone: phone, consent: true, emergency_open_id: emergencyOpenId || null,
         }),
       });

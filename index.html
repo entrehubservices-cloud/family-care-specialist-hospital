@@ -288,8 +288,8 @@
                 <div class="field-error" id="err-phone" aria-live="polite"></div>
               </div>
 
-              <!-- Mobile-only Step 1 button that reveals the Calendar & Time Picker -->
-              <button type="button" class="btn btn-primary mobile-cal-trigger" id="mobile-pick-date-btn" style="width:100%;">
+              <!-- Open the calendar only when requested -->
+              <button type="button" class="btn btn-primary mobile-cal-trigger" id="mobile-pick-date-btn" aria-haspopup="dialog" aria-controls="booking-cal-col" style="width:100%;">
                 Select Date &amp; Time
               </button>
 
@@ -297,16 +297,17 @@
                 Select a service, date, and time to review your appointment.
               </div>
 
-              <button type="submit" class="btn btn-primary" id="booking-submit-btn" style="width:100%;">
+              <button type="submit" class="btn btn-primary" id="booking-submit-btn" disabled style="width:100%;">
                 Confirm Appointment
               </button>
+              <p id="booking-submit-error" class="field-error" role="alert"></p>
             </form>
           </div>
 
           <!-- Step 2: Interactive Calendar + Time Slots -->
-          <div class="booking-col booking-col--cal" id="booking-cal-col">
+          <dialog class="booking-col booking-col--cal date-picker-dialog" id="booking-cal-col" aria-labelledby="cal-month-label">
             <div class="cal-header">
-              <span class="cal-month tnum" id="cal-month-label">December 2026</span>
+              <h3 class="cal-month tnum" id="cal-month-label">Select a date</h3>
               <div class="cal-nav">
                 <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Previous month">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -328,10 +329,8 @@
               <div class="slots-grid tnum" id="time-slots"></div>
             </div>
 
-            <button type="button" class="btn btn-primary mobile-cal-confirm" id="mobile-confirm-booking-btn" style="width:100%; margin-top:18px;">
-              Confirm Appointment
-            </button>
-          </div>
+            <div class="date-picker-actions"><button type="button" class="btn btn-subtle" id="close-date-picker">Cancel</button><button type="button" class="btn btn-primary" id="mobile-confirm-booking-btn">Use Date &amp; Time</button></div>
+          </dialog>
         </div>
 
         <!-- Instant Confirmation State -->
@@ -428,7 +427,7 @@
   </footer>
 
   <!-- 7. Liquid Glass Emergency Dispatch Sheet -->
-  <div class="sheet-scrim" id="emergency-scrim" role="dialog" aria-modal="true" aria-labelledby="emergency-title" aria-hidden="true">
+  <div class="sheet-scrim" id="emergency-scrim" role="dialog" aria-modal="true" aria-labelledby="emergency-title" aria-hidden="true" inert>
     <div class="sheet" id="emergency-sheet">
       <div class="sheet-head">
         <div>
@@ -448,36 +447,15 @@
       </div>
 
       <div class="sheet-body">
-        <a href="tel:+2348032563124" class="emergency-call-row">
-          <div>
-            <div style="font-size:15px; font-weight:650; color:var(--text);">24/7 Emergency &amp; Maternity Desk</div>
-            <div style="font-size:13px; color:var(--text-2);">No. 54 Bourmediene Rd, Narayi High Cost, Kaduna</div>
-          </div>
-          <span class="btn btn-emergency btn-sm tnum">Call 0803 256 3124</span>
-        </a>
-
-        <a href="tel:+2348063308313" class="emergency-call-row">
-          <div>
-            <div style="font-size:15px; font-weight:650; color:var(--text);">Emergency Line 2 &amp; Ambulance</div>
-            <div style="font-size:13px; color:var(--text-2);">Direct Clinical Response, Narayi High Cost</div>
-          </div>
-          <span class="btn btn-subtle btn-sm tnum">Call 0806 330 8313</span>
-        </a>
-
-        <a href="https://www.google.com/maps/dir/?api=1&destination=10.46469,7.44547" target="_blank" rel="noopener noreferrer" class="emergency-call-row">
-          <div>
-            <div style="font-size:15px; font-weight:650; color:var(--text);">Fastest Route to Hospital</div>
-            <div style="font-size:13px; color:var(--text-2);">No. 54 Bourmediene Rd, adjacent to Golden Orange Gate Hotel</div>
-          </div>
-          <span class="btn btn-directions btn-sm">Directions</span>
-        </a>
+        <a href="tel:+2348032563124" class="emergency-call-row"><strong>Emergency &amp; Maternity Desk</strong><span class="btn btn-emergency btn-sm tnum">Call 0803 256 3124</span></a>
+        <a href="tel:+2348063308313" class="emergency-call-row"><strong>Ambulance / Second Line</strong><span class="btn btn-subtle btn-sm tnum">Call 0806 330 8313</span></a>
+        <a class="emergency-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=10.46469,7.44547" target="_blank" rel="noopener noreferrer">Directions to the hospital</a>
         <details class="emergency-callback">
-          <summary>Request an Emergency Desk Callback</summary>
-          <p>If you need immediate help, call one of the numbers above. A callback request is checked by hospital staff.</p>
+          <summary>Request a Callback</summary>
           <form id="emergency-callback-form">
-            <label>Name (optional) <input name="name" autocomplete="name" maxlength="100"></label>
+            <p>For immediate help, call the Emergency Desk above.</p>
             <label>Callback number <input name="phone" type="tel" autocomplete="tel" required maxlength="22"></label>
-            <label class="callback-consent"><input name="consent" type="checkbox" required> I agree to be contacted by the hospital about this request.</label>
+            <label class="callback-consent"><input name="consent" type="checkbox" required> I agree to receive a callback from the hospital.</label>
             <button class="btn btn-primary btn-sm">Request Callback</button>
             <p role="status" data-callback-status></p>
           </form>
@@ -485,7 +463,6 @@
       </div>
     </div>
   </div>
-
   <!-- 8. Liquid Glass Login / Sign Up Sheet -->
   <div class="sheet-scrim" id="portal-scrim" role="dialog" aria-modal="true" aria-labelledby="portal-title" aria-hidden="true">
     <div class="sheet sheet--portal" id="portal-sheet">

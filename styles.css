@@ -464,11 +464,6 @@ textarea:focus-visible {
   color: #ffffff;
 }
 
-.mobile-cal-trigger,
-.mobile-cal-confirm {
-  display: none;
-}
-
 /* ── Buttons (≥ 44px touch targets for primary actions) ── */
 .btn {
   display: inline-flex;
@@ -1148,7 +1143,7 @@ textarea:focus-visible {
 
 .booking-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .booking-col {
@@ -1157,10 +1152,6 @@ textarea:focus-visible {
 
 .booking-col--cal {
   background: linear-gradient(180deg, #f3f6ff 0%, #ffffff 100%);
-}
-
-.booking-col + .booking-col {
-  border-left: 1px solid rgba(0, 28, 142, 0.10);
 }
 
 .booking-panel .field-label {
@@ -1897,34 +1888,6 @@ textarea:focus-visible {
   .nav-links {
     display: none;
   }
-  /* Mobile 2-step booking: Patient info FIRST, calendar pops up after tapping Select Date & Time */
-  .booking-col--cal {
-    display: none;
-  }
-  .booking-col--cal.mobile-open {
-    display: block;
-    animation: cal-pop 0.32s var(--ease-spring);
-  }
-  .mobile-cal-trigger {
-    display: inline-flex;
-  }
-  .booking-panel.cal-revealed .mobile-cal-trigger {
-    display: none;
-  }
-  .booking-panel:not(.cal-revealed) #booking-submit-btn,
-  .booking-panel:not(.cal-revealed) #booking-live-summary {
-    display: none;
-  }
-  .booking-panel.cal-revealed #booking-submit-btn {
-    display: none;
-  }
-  .booking-panel.cal-revealed .mobile-cal-confirm {
-    display: inline-flex;
-  }
-  @keyframes cal-pop {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: none; }
-  }
   .hero--bg {
     padding-top: 34px;
     padding-bottom: 24px;
@@ -1996,10 +1959,6 @@ textarea:focus-visible {
   .booking-grid {
     grid-template-columns: 1fr;
   }
-  .booking-col + .booking-col {
-    border-left: none;
-    border-top: 1px solid var(--hairline);
-  }
   .slots-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2064,3 +2023,30 @@ textarea:focus-visible {
 .emergency-callback form { display: grid; gap: 10px; }
 .emergency-callback label:not(.callback-consent) { display: grid; gap: 4px; }
 .emergency-callback input:not([type="checkbox"]) { padding: 8px 10px; border: 1px solid currentColor; border-radius: 8px; }
+
+.booking-panel { max-width: 640px; margin-inline: auto; }
+.date-picker-dialog {
+  position: fixed; inset: 0; margin: auto; width: min(540px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid var(--hairline); border-radius: var(--r-sheet); box-shadow: var(--sh-overlay);
+}
+.date-picker-dialog::backdrop { background: rgba(0, 0, 0, .36); }
+.date-picker-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+#booking-submit-error:empty, [data-callback-status]:empty { display: none; }
+#emergency-sheet {
+  display: flex; flex-direction: column; max-width: 450px;
+  max-height: calc(100dvh - 24px);
+}
+#emergency-sheet .sheet-head { flex: none; padding: 12px 14px; }
+#emergency-sheet .sheet-body { min-height: 0; padding: 12px 14px; gap: 8px; overflow-y: auto; overscroll-behavior: contain; }
+#emergency-sheet .emergency-call-row { padding: 9px 10px; gap: 6px 10px; border-radius: 12px; }
+.emergency-directions { color: var(--accent); font-weight: 650; align-self: start; padding: 6px 2px; }
+#emergency-sheet .emergency-callback { margin: 0; padding-top: 6px; border-top: 1px solid var(--hairline); }
+#emergency-sheet .emergency-callback form { margin-top: 8px; gap: 8px; }
+#emergency-sheet .emergency-callback form p { margin: 0; }
+#emergency-sheet .callback-consent { display: flex; align-items: flex-start; gap: 8px; }
+#emergency-scrim { padding: 12px; }
+@media (max-width: 460px) {
+  .date-picker-dialog { padding: 14px; }
+  #emergency-sheet .emergency-call-row { flex-wrap: wrap; }
+}
