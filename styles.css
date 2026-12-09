@@ -2050,3 +2050,9 @@ textarea:focus-visible {
   .date-picker-dialog { padding: 14px; }
   #emergency-sheet .emergency-call-row { flex-wrap: wrap; }
 }
+
+#portal-sheet { max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+#portal-family-requests { border-top: 1px solid var(--hairline); }
+#portal-family-requests summary { color: var(--accent); cursor: pointer; font-weight: 650; }
+#portal-family-requests form { margin-top: 8px; }
+#portal-family-reference[hidden] { display: none; }

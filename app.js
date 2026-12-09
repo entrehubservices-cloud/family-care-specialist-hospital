@@ -750,6 +750,50 @@
     });
   }
 
+
+  const familyRequestForm = document.getElementById('portal-family-form');
+  const familyReference = document.getElementById('portal-family-reference');
+  familyRequestForm.elements.request_type.addEventListener('change', () => {
+    const needsId = familyRequestForm.elements.request_type.value !== 'new';
+    familyReference.hidden = !needsId;
+    familyRequestForm.elements.family_reference.required = needsId;
+  });
+  familyRequestForm.addEventListener('input', () => { delete familyRequestForm.dataset.requestId; });
+  familyRequestForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const fields = new FormData(familyRequestForm);
+    const status = document.getElementById('portal-family-status');
+    const button = familyRequestForm.querySelector('button');
+    const phone = fields.get('contact_phone').trim().replace(/[ ()-]/g, '');
+    const familyId = fields.get('family_reference').trim().toUpperCase();
+    const type = fields.get('request_type');
+    if (!/^\+?\d{10,15}$/.test(phone) || (type !== 'new' && !/^FCF-[0-9A-F]{32}$/.test(familyId))) {
+      status.textContent = 'Enter a valid callback number and Family ID where required.';
+      return;
+    }
+    button.disabled = true;
+    status.textContent = 'Submitting request…';
+    try {
+      const response = await fetch('https://yqopeihzudvmodnbeidp.supabase.co/rest/v1/rpc/hms_family_request', {
+        method: 'POST',
+        headers: { apikey: 'sb_publishable_Sre29zfGrgCn3o-hLtJQTw_zNV-zpmp', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          request_id: familyRequestForm.dataset.requestId ||= crypto.randomUUID(), family_reference: familyId || null,
+          contact_name: fields.get('contact_name').trim(), contact_phone: phone, request_type: type,
+          consent: familyRequestForm.elements.consent.checked,
+        }),
+      });
+      if (!response.ok) throw new Error('Family request failed');
+      familyRequestForm.reset();
+      delete familyRequestForm.dataset.requestId;
+      familyReference.hidden = true;
+      familyRequestForm.elements.family_reference.required = false;
+      status.textContent = 'Request submitted. Front Desk will contact you to verify the details.';
+    } catch {
+      status.textContent = 'We could not confirm your request. Please try again or call Front Desk.';
+    } finally { button.disabled = false; }
+  });
+
   function openPortal() { if (!portalScrim) return; renderPortal(); portalScrim.classList.add('open'); portalScrim.setAttribute('aria-hidden', 'false'); closePortalBtn?.focus(); }
   function closePortal() { if (!portalScrim) return; portalScrim.classList.remove('open'); portalScrim.setAttribute('aria-hidden', 'true'); }
   openPortalBtn?.addEventListener('click', openPortal);

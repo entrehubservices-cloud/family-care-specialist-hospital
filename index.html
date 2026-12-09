@@ -480,7 +480,23 @@
         </div>
       </div>
 
-      <div class="sheet-body" id="portal-body" style="max-height:76vh; overflow-y:auto;"></div>
+      <div class="sheet-body" id="portal-body"></div>
+      <details id="portal-family-requests" class="sheet-body">
+        <summary>Family Account Requests</summary>
+        <p>Front Desk verifies family membership, coverage, and changes. Use this form to request a callback.</p>
+        <form id="portal-family-form" class="form-stack">
+          <label>Request <select class="input" name="request_type">
+            <option value="new">Create a family account</option><option value="add">Add a family member</option>
+            <option value="remove">Remove a family member</option><option value="update">Update contacts or package</option>
+          </select></label>
+          <label id="portal-family-reference" hidden>Family ID <input class="input" name="family_reference" autocomplete="off"></label>
+          <label>Your full name <input class="input" name="contact_name" maxlength="100" autocomplete="name" required></label>
+          <label>Callback number <input class="input" name="contact_phone" type="tel" autocomplete="tel" maxlength="24" required></label>
+          <label><input type="checkbox" name="consent" required> I agree to be contacted about this request.</label>
+          <button class="btn btn-primary btn-sm">Request Family Account Help</button>
+          <p role="status" id="portal-family-status"></p>
+        </form>
+      </details>
     </div>
   </div>
 
