@@ -409,8 +409,14 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && scrim?.classList.contains('open')) closeEmergency(); });
 
   // ── 5. Privacy-First Login / Sign Up / Forgot Password ──
-  const PORTAL_ACCOUNTS_KEY = 'fc_patient_portal_accounts_v2';
-  const PORTAL_SESSION_KEY = 'fc_patient_portal_session_v2';
+  const PORTAL_ACCOUNTS_KEY = 'fc_patient_portal_accounts_v3';
+  const PORTAL_SESSION_KEY = 'fc_patient_portal_session_v3';
+  try {
+    localStorage.removeItem('fc_patient_portal_accounts_v2');
+    localStorage.removeItem('fc_patient_portal_accounts_v1');
+    sessionStorage.removeItem('fc_patient_portal_session_v2');
+    sessionStorage.removeItem('fc_patient_portal_session_v1');
+  } catch (_) {}
   const portalScrim = document.getElementById('portal-scrim');
   const portalBody = document.getElementById('portal-body');
   const openPortalBtn = document.getElementById('open-portal-btn');
