@@ -10,6 +10,23 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
+  <!-- Sentry Error Tracking & Performance Monitoring -->
+  <script src="https://js.sentry-cdn.com/3030d69735a2bf0a4f838e3788c5f89b.min.js" crossorigin="anonymous"></script>
+  <script>
+    if (window.Sentry) {
+      window.Sentry.onLoad(function () {
+        window.Sentry.init({
+          dsn: "https://3030d69735a2bf0a4f838e3788c5f89b@o4512571233992704.ingest.us.sentry.io/4512571238121472",
+          environment: (location.hostname === "localhost" || location.hostname === "127.0.0.1") ? "development" : "production",
+          release: "family-care-specialist-hospital@1.0.0",
+          tracesSampleRate: 0.2,
+          replaysSessionSampleRate: 0.05,
+          replaysOnErrorSampleRate: 1.0
+        });
+      });
+    }
+  </script>
+
   <!-- Apple Liquid Glass tokens & styles -->
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
